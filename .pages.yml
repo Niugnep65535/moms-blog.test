@@ -1,0 +1,358 @@
+media:
+  input: static/img
+  output: /img
+
+content:
+  - name: site_config
+    label: 網站設定
+    type: file
+    path: config.yml
+    fields:
+      - name: baseURL
+        type: string
+      - name: title
+        type: string
+      - name: copyright
+        type: string
+      - name: theme
+        type: string
+        list: true
+      - name: defaultContentLanguage
+        type: string
+      - name: enableInlineShortcodes
+        type: boolean
+      - name: enableRobotsTXT
+        type: boolean
+      - name: buildDrafts
+        type: boolean
+      - name: buildFuture
+        type: boolean
+      - name: buildExpired
+        type: boolean
+      - name: enableEmoji
+        type: boolean
+      - name: pygmentsUseClasses
+        type: boolean
+      - name: mainsections
+        type: string
+        list: true
+      - name: pagination
+        type: object
+        fields:
+          - name: disableAliases
+            type: boolean
+          - name: pagerSize
+            type: number
+      - name: taxonomies
+        type: object
+        fields:
+          - name: category
+            type: string
+          - name: tag
+            type: string
+          - name: series
+            type: string
+      - name: menu
+        type: object
+        fields:
+          - name: main
+            type: object
+            list: true
+            fields:
+              - name: name
+                type: string
+              - name: url
+                type: string
+              - name: weight
+                type: number
+      - name: outputFormats
+        type: object
+        fields:
+          - name: llms
+            type: object
+            fields:
+              - name: mediaType
+                type: string
+              - name: baseName
+                type: string
+              - name: isPlainText
+                type: boolean
+              - name: notAlternative
+                type: boolean
+      - name: outputs
+        type: object
+        fields:
+          - name: home
+            type: string
+            list: true
+      - name: params
+        type: object
+        fields:
+          - name: env
+            type: string
+          - name: description
+            type: text
+          - name: author
+            type: string
+          - name: defaultTheme
+            type: string
+          - name: disableThemeToggle
+            type: boolean
+          - name: ShowShareButtons
+            type: boolean
+          - name: ShowReadingTime
+            type: boolean
+          - name: disableSpecial1stPost
+            type: boolean
+          - name: displayFullLangName
+            type: boolean
+          - name: ShowPostNavLinks
+            type: boolean
+          - name: ShowBreadCrumbs
+            type: boolean
+          - name: ShowCodeCopyButtons
+            type: boolean
+          - name: ShowRssButtonInSectionTermList
+            type: boolean
+          - name: ShowAllPagesInArchive
+            type: boolean
+          - name: ShowPageNums
+            type: boolean
+          - name: ShowToc
+            type: boolean
+          - name: comments
+            type: boolean
+          - name: images
+            type: string
+            list: true
+          - name: profileMode
+            type: object
+            fields:
+              - name: enabled
+                type: boolean
+              - name: title
+                type: string
+              - name: imageUrl
+                type: image
+              - name: imageTitle
+                type: string
+              - name: buttons
+                type: object
+                list: true
+                fields:
+                  - name: name
+                    type: string
+                  - name: url
+                    type: string
+                  - name: weight
+                    type: number
+          - name: homeInfoParams
+            type: object
+            fields:
+              - name: Title
+                type: string
+              - name: Content
+                type: rich-text
+          - name: socialIcons
+            type: object
+            list: true
+            fields:
+              - name: name
+                type: string
+              - name: title
+                type: string
+              - name: url
+                type: string
+          - name: editPost
+            type: object
+            fields:
+              - name: URL
+                type: string
+              - name: Text
+                type: string
+              - name: appendFilePath
+                type: boolean
+          - name: assets
+            type: object
+            fields:
+              - name: disableHLJS
+                type: boolean
+              - name: favicon
+                type: text
+              - name: favicon16x16
+                type: text
+              - name: favicon32x32
+                type: text
+              - name: apple_touch_icon
+                type: text
+              - name: safari_pinned_tab
+                type: text
+          - name: cover
+            type: object
+            fields:
+              - name: hidden
+                type: boolean
+              - name: hiddenInList
+                type: boolean
+              - name: hiddenInSingle
+                type: boolean
+          - name: fuseOpts
+            type: object
+            fields:
+              - name: isCaseSensitive
+                type: boolean
+              - name: shouldSort
+                type: boolean
+              - name: ignoreLocation
+                type: boolean
+              - name: threshold
+                type: number
+              - name: minMatchCharLength
+                type: number
+              - name: keys
+                type: string
+                list: true
+      - name: markup
+        type: object
+        fields:
+          - name: goldmark
+            type: object
+            fields:
+              - name: renderer
+                type: object
+                fields:
+                  - name: unsafe
+                    type: boolean
+          - name: highlight
+            type: object
+            fields:
+              - name: noClasses
+                type: boolean
+      - name: services
+        type: object
+        fields:
+          - name: instagram
+            type: object
+            fields:
+              - name: disableInlineCSS
+                type: boolean
+          - name: x
+            type: object
+            fields:
+              - name: disableInlineCSS
+                type: boolean
+
+  - name: posts
+    label: 文章
+    type: collection
+    path: content/posts
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, draft]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: description
+        type: text
+      - name: author
+        type: string
+      - name: draft
+        type: boolean
+      - name: categories
+        type: string
+        list: true
+      - name: tags
+        type: string
+        list: true
+      - name: series
+        type: string
+        list: true
+      - name: cover
+        type: object
+        fields:
+          - name: image
+            type: image
+          - name: alt
+            type: string
+          - name: caption
+            type: text
+          - name: relative
+            type: boolean
+          - name: hidden
+            type: boolean
+      - name: body
+        type: rich-text
+        options:
+          preserve: [hugo-shortcodes]
+
+  - name: about
+    label: 關於我
+    type: file
+    path: content/about.md
+    fields:
+      - name: title
+        type: string
+      - name: date
+        type: date
+      - name: description
+        type: text
+      - name: draft
+        type: boolean
+      - name: hiddenInRss
+        type: boolean
+      - name: disableShare
+        type: boolean
+      - name: ShowBreadcrumbs
+        type: boolean
+      - name: body
+        type: rich-text
+        options:
+          preserve: [hugo-shortcodes]
+
+  - name: archives
+    label: 歷年文章頁
+    type: file
+    path: content/archives.md
+    fields:
+      - name: title
+        type: string
+      - name: layout
+        type: string
+      - name: draft
+        type: boolean
+      - name: hiddenInRss
+        type: boolean
+      - name: disableShare
+        type: boolean
+      - name: ShowBreadcrumbs
+        type: boolean
+      - name: body
+        type: rich-text
+        options:
+          preserve: [hugo-shortcodes]
+
+  - name: search
+    label: 搜尋頁
+    type: file
+    path: content/search.md
+    fields:
+      - name: title
+        type: string
+      - name: placeholder
+        type: string
+      - name: layout
+        type: string
+      - name: body
+        type: rich-text
+        options:
+          preserve: [hugo-shortcodes]
+
+settings:
+  content:
+    merge: true

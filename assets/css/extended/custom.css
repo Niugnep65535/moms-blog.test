@@ -1,0 +1,9 @@
+/* 這裡可以加入自訂的 CSS，沒有痞客邦限制，愛怎麼改怎麼改！ */
+
+iframe {
+    border-radius: var(--radius) !important;
+}
+
+.entry-cover img {
+    border: 1px solid var(--border);
+}
