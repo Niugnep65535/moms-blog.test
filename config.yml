@@ -1,9 +1,9 @@
-baseURL: "/"  # 這裡要把 baseURL 改成 https://<GitHub帳號名稱>.github.io
-title: 夜星見 - The Never Ending Dreaming  # 這是部落格標題
-copyright: "© 2026 夜星見 · All Rights Reserved"  # 這是網站底部的授權說明，我現在是寫所有權利保留，也可以改成 CC 授權
-theme: [PaperMod]  # 這是主題設定，不要動它
-defaultContentLanguage: zh-tw  # 設定顯示為中文，我等等幫忙做個中文化
-
+baseURL: https://niugnep65535.github.io/moms-blog.test/
+title: 測試區
+copyright: © 2026 Niugnep65535 All Rights Reserved
+theme:
+  - PaperMod
+defaultContentLanguage: zh-tw
 enableInlineShortcodes: true
 enableRobotsTXT: true
 buildDrafts: false
@@ -11,22 +11,15 @@ buildFuture: false
 buildExpired: false
 enableEmoji: true
 pygmentsUseClasses: true
-mainsections: ["posts"]
-
-# 這裡是頁面設定
+mainsections:
+  - posts
 pagination:
   disableAliases: false
-  pagerSize: 8  # 這是代表首頁每一頁顯示多少篇文章
-
-# 這邊代表顯示哪些類別
-# 可以在文章裡設定
+  pagerSize: 8
 taxonomies:
   category: categories
   tag: tags
   series: series
-
-# 這是選單，name 欄位代表顯示什麼內容；url 代表連線到哪裡；weight 代表優先順序，越小的靠越左邊
-# 搜尋建議放在最右邊
 menu:
   main:
     - name: 文章
@@ -37,7 +30,7 @@ menu:
       weight: 2
     - name: 標籤
       url: tags/
-      weight: 3   
+      weight: 3
     - name: 關於
       url: about
       weight: 4
@@ -50,164 +43,110 @@ menu:
     - name: 🔍︎
       url: search/
       weight: 999
-
-# 這裡是輸出內容，目前寫的是針對 AI 掃描文章方便用的純文字版
-# 預設會生成在網站下的 llms.txt，內含所有文章
-# 如果不想要給 AI 地圖，可以把這一段刪掉
 outputFormats:
   llms:
-    mediaType: "text/plain"
-    baseName: "llms"
+    mediaType: text/plain
+    baseName: llms
     isPlainText: true
     notAlternative: true
-
-# 這裡代表會輸出什麼內容
-# HTML 是網站本體；RSS 是訂閱項目；JSON 是方便搜尋功能索引的目錄；llms 則是上面那一堆的輔助項目
-# 如果刪除上面那一段，記得來這裡把 llms 那一項也刪掉
 outputs:
   home:
     - HTML
     - RSS
     - JSON
     - llms
-
-# 這裡是雜項
 params:
-  env: production  # 這樣可以一次啟用一堆功能，不要動它
-  description: "The Never Ending Dreaming!"  # 我也不知道這個註解有啥用，放著唄
+  env: production
+  description: The Never Ending Dreaming!
   author: 夜星見
-  # author: ["夜星見", "豆子", "那個誰"]  # 如果有一堆作者，可以用這個替換掉上面那個
-
-  defaultTheme: auto  # 預設按照裝置切換黑白
-  disableThemeToggle: false  # 是否禁止切換主題
-  ShowShareButtons: false  # 是否顯示分享按鈕
-  ShowReadingTime: true  # 是否顯示閱讀時間
-  disableSpecial1stPost: false  # 是否禁止最新文章顯示的特別大
-  displayFullLangName: true  # 是否顯示完整語言名稱，除非要做多語言否則沒用
-  ShowPostNavLinks: true  # 是否顯示上一篇 / 下一篇，建議開著
-  ShowBreadCrumbs: true  # 是否顯示路徑，比如「首頁 > 文章 > 某一篇文章」這種，建議開著
-  ShowCodeCopyButtons: true  # 是否在程式碼片段顯示複製按鈕
-  ShowRssButtonInSectionTermList: true  # 是否在標籤、歷史等地方顯示 RSS 按鈕。顯示之後可以讓使用者更快連到只有某個標籤的 RSS
-  ShowAllPagesInArchive: false  # 是否在歷年文章顯示所有內容（包含特殊內容，比如關於）
-  ShowPageNums: true  # 是否在文章列表的「上一頁」、「下一頁」顯示現在第幾頁
-  ShowToc: true  # 是否顯示最上面的「目錄」列表
-  comments: false  # 是否顯示留言區
-  images: ["images/papermod-cover.png"]
-
-  # 是否使用個人檔案模式
+  defaultTheme: auto
+  disableThemeToggle: false
+  ShowShareButtons: false
+  ShowReadingTime: true
+  disableSpecial1stPost: false
+  displayFullLangName: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowRssButtonInSectionTermList: true
+  ShowAllPagesInArchive: false
+  ShowPageNums: true
+  ShowToc: true
+  comments: false
+  images:
+    - images/papermod-cover.png
   profileMode:
     enabled: false
     title: 夜星見
-    imageUrl: "images/avatar.png"  # 這裡設定頭像
-    imageTitle: 錯誤  # 頭像無法載入的錯誤訊息
-    # imageWidth: 120
-    # imageHeight: 120
-    # 首頁的按鈕，我直接複製上面導航列了
+    imageTitle: 錯誤
     buttons:
-        - name: 文章
-          url: posts
-          weight: 1
-        - name: 歷年
-          url: archives
-          weight: 2
-        - name: 標籤
-          url: tags/
-          weight: 3   
-        - name: 關於
-          url: about
-          weight: 4
-        - name: 部落捲
-          url: blogroll
-          weight: 5
-        - name: 近況
-          url: now
-          weight: 6
-        - name: 🔍︎
-          url: search/
-          weight: 999
-
-  # 首頁的個人簡介
+      - name: 文章
+        url: posts
+        weight: 1
+      - name: 歷年
+        url: archives
+        weight: 2
+      - name: 標籤
+        url: tags/
+        weight: 3
+      - name: 關於
+        url: about
+        weight: 4
+      - name: 部落捲
+        url: blogroll
+        weight: 5
+      - name: 近況
+        url: now
+        weight: 6
+      - name: 🔍︎
+        url: search/
+        weight: 999
   homeInfoParams:
-    # 標題
-    Title: "夜星見 - The Never Ending Dreaming"
+    Title: 夜星見 - The Never Ending Dreaming
     Content: |
       這裡可以寫簡介，使用 Markdown 格式
-
-  # 社群媒體圖示，有需要加入跟我說
   socialIcons:
     - name: bahamut
       title: 夜星見的巴哈姆特
-      url: "https://home.gamer.com.tw/profile/index.php?owner=ATdream"
+      url: https://home.gamer.com.tw/profile/index.php?owner=ATdream
     - name: facebook
       title: 夜星見的 Facebook
-      url: "https://www.facebook.com/yoruhosimi/"
+      url: https://www.facebook.com/yoruhosimi/
     - name: plurk
       title: 夜星見的噗浪
-      url: "https://www.plurk.com/hosimi0420"
-
-  # 編輯文章（可以作為查看原始碼使用）
+      url: https://www.plurk.com/hosimi0420
   editPost:
-    URL: "https://github.com/hosimi0420-nya/hosimi0420-nya.github.io/blob/main/content"
-    Text: "在 GitHub 上查看 Markdown" # edit text
-    appendFilePath: true # 加入檔案路徑，不要改它
-
+    URL: https://github.com/hosimi0420-nya/hosimi0420-nya.github.io/blob/main/content
+    Text: 在 GitHub 上查看 Markdown
+    appendFilePath: true
   assets:
-    disableHLJS: true  # 是否禁止程式碼語法動態上色，徒增腳本大小不建議開
-    # 一大堆網頁圖示
-    favicon: "<link / abs url>"
-    favicon16x16: "<link / abs url>"
-    favicon32x32: "<link / abs url>"
-    apple_touch_icon: "<link / abs url>"
-    safari_pinned_tab: "<link / abs url>"
-
-  # 封面圖相關
+    disableHLJS: true
+    favicon: <link / abs url>
+    favicon16x16: <link / abs url>
+    favicon32x32: <link / abs url>
+    apple_touch_icon: <link / abs url>
+    safari_pinned_tab: <link / abs url>
   cover:
-    hidden: false  # 在搜尋結果隱藏封面圖
-    hiddenInList: false  # 在文章列表隱藏封面圖
-    hiddenInSingle: true  # 在文章內隱藏封面圖
-
-  # 搜尋功能相關，不要動它
+    hidden: false
+    hiddenInList: false
+    hiddenInSingle: true
   fuseOpts:
     isCaseSensitive: false
     shouldSort: true
     ignoreLocation: true
     threshold: 0.25
     minMatchCharLength: 1
-    keys: ["title", "permalink", "summary", "content"]
-
-# 允許原生 HTML 標籤 & 靜態程式碼高亮設定，不要動它
+    keys:
+      - title
+      - permalink
+      - summary
+      - content
 markup:
   goldmark:
     renderer:
       unsafe: true
   highlight:
     noClasses: false
-    # anchorLineNos: true
-    # codeFences: true
-    # guessSyntax: true
-    # lineNos: true
-    # style: monokai
-
-# 額外隱私設定，不需要
-# privacy:
-#   vimeo:
-#     disabled: false
-#     simple: true
-
-#   twitter:
-#     disabled: false
-#     enableDNT: true
-#     simple: true
-
-#   instagram:
-#     disabled: false
-#     simple: true
-
-#   youtube:
-#     disabled: false
-#     privacyEnhanced: true
-
-# 禁止 Instagram 跟 X 的嵌入 CSS，不用動它
 services:
   instagram:
     disableInlineCSS: true
