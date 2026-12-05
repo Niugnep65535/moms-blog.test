@@ -3,6 +3,95 @@ media:
   output: /img
 
 content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: content/posts
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, draft]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: "標題"
+        type: string
+        required: true
+      - name: info
+        label: "文章詳細資料"
+        type: object
+        fields:
+          - name: date
+            label: "日期"
+            type: date
+          - name: draft
+            label: "草稿"
+            type: boolean
+          - name: tags
+            label: "標籤"
+            type: string
+            list: true
+          - name: series
+            label: "系列"
+            type: string
+            list: true
+      - name: body
+        label: "內容"
+        type: rich-text
+        options:
+          preserve: [hugo-shortcodes]
+
+  - name: about
+    label: 關於我
+    type: file
+    path: content/about.md
+    fields:
+      - name: title
+        label: "標題"
+        type: string
+        required: true
+      - name: body
+        label: "內容"
+        type: rich-text
+        options:
+          preserve: [hugo-shortcodes]
+
+  - name: blogroll
+    label: 部落捲
+    type: file
+    path: content/blogroll.md
+    fields:
+      - name: title
+        label: "標題"
+        type: string
+        required: true
+      - name: body
+        label: "內容"
+        type: rich-text
+        options:
+          preserve: [hugo-shortcodes]
+
+  - name: now
+    label: 近況
+    type: file
+    path: content/now.md
+    fields:
+      - name: title
+        label: "標題"
+        type: string
+        required: true
+      - name: date
+        label: "日期"
+        type: date
+        required: true
+      - name: body
+        label: "內容"
+        type: rich-text
+        options:
+          preserve: [hugo-shortcodes]
+
+
   - name: site_config
     label: 網站設定
     type: file
@@ -324,95 +413,6 @@ content:
               - name: noClasses
                 label: "不使用 CSS 類別上色（noClasses）"
                 type: boolean
-
-  - name: posts
-    label: 文章
-    type: collection
-    path: content/posts
-    filename: "{primary}.md"
-    view:
-      fields: [title, date, draft]
-      default:
-        sort: date
-        order: desc
-    fields:
-      - name: title
-        label: "標題"
-        type: string
-        required: true
-      - name: info
-        label: "文章詳細資料"
-        type: object
-        fields:
-          - name: date
-            label: "日期"
-            type: date
-          - name: draft
-            label: "草稿"
-            type: boolean
-          - name: tags
-            label: "標籤"
-            type: string
-            list: true
-          - name: series
-            label: "系列"
-            type: string
-            list: true
-      - name: body
-        label: "內容"
-        type: rich-text
-        options:
-          preserve: [hugo-shortcodes]
-
-  - name: about
-    label: 關於我
-    type: file
-    path: content/about.md
-    fields:
-      - name: title
-        label: "標題"
-        type: string
-        required: true
-      - name: body
-        label: "內容"
-        type: rich-text
-        options:
-          preserve: [hugo-shortcodes]
-
-  - name: blogroll
-    label: 部落捲
-    type: file
-    path: content/blogroll.md
-    fields:
-      - name: title
-        label: "標題"
-        type: string
-        required: true
-      - name: body
-        label: "內容"
-        type: rich-text
-        options:
-          preserve: [hugo-shortcodes]
-
-  - name: now
-    label: 近況
-    type: file
-    path: content/now.md
-    fields:
-      - name: title
-        label: "標題"
-        type: string
-        required: true
-      - name: date
-        label: "日期"
-        type: date
-        required: true
-      - name: body
-        label: "內容"
-        type: rich-text
-        options:
-          preserve: [hugo-shortcodes]
-
 settings:
   content:
     merge: true
