@@ -1,10 +1,16 @@
 ---
-title: "Hello, world!"
 date: 2026-12-05
+title: Hello, world!
+info:
+  date: 2026-12-05
+  draft: false
+  tags: []
+  series: []
 ---
 就從這裡，開始我們的冒險吧！
 
 ## 說明
+
 之前的貼文我不會從痞客邦複製，除非你同意。
 
 甲狀腺系列不會複製，那份副本早丟了（而且大小不均）
