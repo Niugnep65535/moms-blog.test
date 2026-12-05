@@ -1,7 +1,12 @@
 ---
-title: "簡單的 Markdown 介紹"
 date: 2026-12-05
-author: "Niugnep Hsueh"
+author: Niugnep Hsueh
+title: 簡單的 Markdown 介紹
+info:
+  date: 2026-12-05
+  draft: true
+  tags: []
+  series: []
 ---
 這裡面是一些基礎的 Markdown 語法介紹。
 
