@@ -355,39 +355,29 @@ content:
         order: desc
     fields:
       - name: title
+        label: "標題"
         type: string
         required: true
-      - name: date
-        type: date
-      - name: description
-        type: text
-      - name: author
-        type: string
-      - name: draft
-        type: boolean
-      - name: categories
-        type: string
-        list: true
-      - name: tags
-        type: string
-        list: true
-      - name: series
-        type: string
-        list: true
-      - name: cover
+      - name: info
+        label: "文章詳細資料"
         type: object
         fields:
-          - name: image
-            type: image
-          - name: alt
+          - name: date
+            label: "日期"
+            type: date
+          - name: draft
+            label: "草稿"
+            type: boolean
+          - name: tags
+            label: "標籤"
             type: string
-          - name: caption
-            type: text
-          - name: relative
-            type: boolean
-          - name: hidden
-            type: boolean
+            list: true
+          - name: series
+            label: "系列"
+            type: string
+            list: true
       - name: body
+        label: "內容"
         type: rich-text
         options:
           preserve: [hugo-shortcodes]
@@ -407,8 +397,6 @@ content:
         type: boolean
       - name: hiddenInRss
         type: boolean
-      - name: disableShare
-        type: boolean
       - name: ShowBreadcrumbs
         type: boolean
       - name: body
@@ -416,39 +404,23 @@ content:
         options:
           preserve: [hugo-shortcodes]
 
-  - name: archives
-    label: 歷年文章頁
+  - name: blogroll
+    label: 部落捲
     type: file
-    path: content/archives.md
+    path: content/blogroll.md
     fields:
       - name: title
         type: string
-      - name: layout
-        type: string
+      - name: date
+        type: date
+      - name: description
+        type: text
       - name: draft
         type: boolean
       - name: hiddenInRss
         type: boolean
-      - name: disableShare
-        type: boolean
       - name: ShowBreadcrumbs
         type: boolean
-      - name: body
-        type: rich-text
-        options:
-          preserve: [hugo-shortcodes]
-
-  - name: search
-    label: 搜尋頁
-    type: file
-    path: content/search.md
-    fields:
-      - name: title
-        type: string
-      - name: placeholder
-        type: string
-      - name: layout
-        type: string
       - name: body
         type: rich-text
         options:
