@@ -9,237 +9,338 @@ content:
     path: config.yml
     fields:
       - name: baseURL
+        label: "網站網址（baseURL）"
         type: string
       - name: title
+        label: "網站標題（title）"
         type: string
       - name: copyright
+        label: "頁尾版權文字（copyright）"
         type: string
       - name: theme
+        label: "使用的主題（theme）"
         type: string
         list: true
       - name: defaultContentLanguage
+        label: "預設內容語言（defaultContentLanguage）"
         type: string
       - name: enableInlineShortcodes
+        label: "允許行內短碼（enableInlineShortcodes）"
         type: boolean
       - name: enableRobotsTXT
+        label: "產生 robots.txt（enableRobotsTXT）"
         type: boolean
       - name: buildDrafts
+        label: "建置草稿文章（buildDrafts）"
         type: boolean
       - name: buildFuture
+        label: "建置未來日期文章（buildFuture）"
         type: boolean
       - name: buildExpired
+        label: "建置已過期內容（buildExpired）"
         type: boolean
       - name: enableEmoji
+        label: "啟用 Emoji（enableEmoji）"
         type: boolean
       - name: pygmentsUseClasses
+        label: "使用 CSS 類別呈現程式碼（pygmentsUseClasses）"
         type: boolean
       - name: mainsections
+        label: "首頁文章來源區段（mainsections）"
         type: string
         list: true
       - name: pagination
+        label: "分頁設定（pagination）"
         type: object
         fields:
           - name: disableAliases
+            label: "停用舊網址轉址（disableAliases）"
             type: boolean
           - name: pagerSize
+            label: "每頁文章數（pagerSize）"
             type: number
       - name: taxonomies
+        label: "分類與標籤名稱（taxonomies）"
         type: object
         fields:
           - name: category
+            label: "分類網址名稱（category）"
             type: string
           - name: tag
+            label: "標籤網址名稱（tag）"
             type: string
           - name: series
+            label: "系列網址名稱（series）"
             type: string
       - name: menu
+        label: "網站導覽選單（menu）"
         type: object
         fields:
           - name: main
+            label: "主導覽列項目（main）"
             type: object
             list: true
             fields:
               - name: name
+                label: "顯示名稱（name）"
                 type: string
               - name: url
+                label: "連結網址（url）"
                 type: string
               - name: weight
+                label: "排序權重（weight）"
                 type: number
       - name: outputFormats
+        label: "自訂輸出格式（outputFormats）"
         type: object
         fields:
           - name: llms
+            label: "LLM 文字輸出格式（llms）"
             type: object
             fields:
               - name: mediaType
+                label: "輸出媒體類型（mediaType）"
                 type: string
               - name: baseName
+                label: "輸出檔名（baseName）"
                 type: string
               - name: isPlainText
+                label: "以純文字輸出（isPlainText）"
                 type: boolean
               - name: notAlternative
+                label: "不列為替代格式（notAlternative）"
                 type: boolean
       - name: outputs
+        label: "各頁面輸出格式（outputs）"
         type: object
         fields:
           - name: home
+            label: "首頁輸出格式（home）"
             type: string
             list: true
       - name: params
+        label: "網站外觀與功能（params）"
         type: object
         fields:
           - name: env
+            label: "執行環境（env）"
             type: string
           - name: description
+            label: "網站描述（description）"
             type: text
           - name: author
+            label: "網站作者（author）"
             type: string
           - name: defaultTheme
+            label: "預設明暗主題（defaultTheme）"
             type: string
           - name: disableThemeToggle
+            label: "停用明暗切換按鈕（disableThemeToggle）"
             type: boolean
           - name: ShowShareButtons
+            label: "顯示分享按鈕（ShowShareButtons）"
             type: boolean
           - name: ShowReadingTime
+            label: "顯示閱讀時間（ShowReadingTime）"
             type: boolean
           - name: disableSpecial1stPost
+            label: "停用首篇文章特殊版面（disableSpecial1stPost）"
             type: boolean
           - name: displayFullLangName
+            label: "顯示完整語言名稱（displayFullLangName）"
             type: boolean
           - name: ShowPostNavLinks
+            label: "顯示上一篇與下一篇連結（ShowPostNavLinks）"
             type: boolean
           - name: ShowBreadCrumbs
+            label: "顯示麵包屑導覽（ShowBreadCrumbs）"
             type: boolean
           - name: ShowCodeCopyButtons
+            label: "顯示程式碼複製按鈕（ShowCodeCopyButtons）"
             type: boolean
           - name: ShowRssButtonInSectionTermList
+            label: "在分類與標籤頁顯示 RSS 按鈕（ShowRssButtonInSectionTermList）"
             type: boolean
           - name: ShowAllPagesInArchive
+            label: "封存頁列出所有頁面（ShowAllPagesInArchive）"
             type: boolean
           - name: ShowPageNums
+            label: "顯示分頁頁碼（ShowPageNums）"
             type: boolean
           - name: ShowToc
+            label: "顯示文章目錄（ShowToc）"
             type: boolean
           - name: comments
+            label: "啟用留言（comments）"
             type: boolean
           - name: images
+            label: "網站預設圖片（images）"
             type: string
             list: true
           - name: profileMode
+            label: "個人檔案首頁模式（profileMode）"
             type: object
             fields:
               - name: enabled
+                label: "啟用此模式（enabled）"
                 type: boolean
               - name: title
+                label: "網站標題（title）"
                 type: string
               - name: imageUrl
+                label: "首頁個人圖片（imageUrl）"
                 type: image
               - name: imageTitle
+                label: "圖片替代說明（imageTitle）"
                 type: string
               - name: buttons
+                label: "首頁按鈕（buttons）"
                 type: object
                 list: true
                 fields:
                   - name: name
+                    label: "顯示名稱（name）"
                     type: string
                   - name: url
+                    label: "連結網址（url）"
                     type: string
                   - name: weight
+                    label: "排序權重（weight）"
                     type: number
           - name: homeInfoParams
+            label: "首頁介紹文字（homeInfoParams）"
             type: object
             fields:
               - name: Title
+                label: "介紹標題（Title）"
                 type: string
               - name: Content
+                label: "介紹內容（Content）"
                 type: rich-text
           - name: socialIcons
+            label: "社群連結（socialIcons）"
             type: object
             list: true
             fields:
               - name: name
+                label: "顯示名稱（name）"
                 type: string
               - name: title
+                label: "網站標題（title）"
                 type: string
               - name: url
+                label: "連結網址（url）"
                 type: string
           - name: editPost
+            label: "文章原始碼連結（editPost）"
             type: object
             fields:
               - name: URL
+                label: "連結網址（URL）"
                 type: string
               - name: Text
+                label: "連結按鈕文字（Text）"
                 type: string
               - name: appendFilePath
+                label: "連結附加文章路徑（appendFilePath）"
                 type: boolean
           - name: assets
+            label: "網站圖示與程式碼樣式（assets）"
             type: object
             fields:
               - name: disableHLJS
+                label: "停用程式碼語法上色（disableHLJS）"
                 type: boolean
               - name: favicon
+                label: "網站圖示 HTML（favicon）"
                 type: text
               - name: favicon16x16
+                label: "16×16 網站圖示 HTML（favicon16x16）"
                 type: text
               - name: favicon32x32
+                label: "32×32 網站圖示 HTML（favicon32x32）"
                 type: text
               - name: apple_touch_icon
+                label: "Apple 裝置圖示 HTML（apple_touch_icon）"
                 type: text
               - name: safari_pinned_tab
+                label: "Safari 固定分頁圖示 HTML（safari_pinned_tab）"
                 type: text
           - name: cover
+            label: "文章封面顯示設定（cover）"
             type: object
             fields:
               - name: hidden
+                label: "在搜尋結果隱藏封面（hidden）"
                 type: boolean
               - name: hiddenInList
+                label: "在文章列表隱藏封面（hiddenInList）"
                 type: boolean
               - name: hiddenInSingle
+                label: "在文章內頁隱藏封面（hiddenInSingle）"
                 type: boolean
           - name: fuseOpts
+            label: "站內搜尋設定（fuseOpts）"
             type: object
             fields:
               - name: isCaseSensitive
+                label: "搜尋區分大小寫（isCaseSensitive）"
                 type: boolean
               - name: shouldSort
+                label: "依相關程度排序（shouldSort）"
                 type: boolean
               - name: ignoreLocation
+                label: "忽略文字所在位置（ignoreLocation）"
                 type: boolean
               - name: threshold
+                label: "搜尋比對寬鬆程度（threshold）"
                 type: number
               - name: minMatchCharLength
+                label: "最短比對字數（minMatchCharLength）"
                 type: number
               - name: keys
+                label: "搜尋索引欄位（keys）"
                 type: string
                 list: true
       - name: markup
+        label: "Markdown 與程式碼呈現（markup）"
         type: object
         fields:
           - name: goldmark
+            label: "Goldmark Markdown 設定（goldmark）"
             type: object
             fields:
               - name: renderer
+                label: "Markdown 渲染設定（renderer）"
                 type: object
                 fields:
                   - name: unsafe
+                    label: "允許 Markdown 內的 HTML（unsafe）"
                     type: boolean
           - name: highlight
+            label: "程式碼上色設定（highlight）"
             type: object
             fields:
               - name: noClasses
+                label: "不使用 CSS 類別上色（noClasses）"
                 type: boolean
       - name: services
+        label: "外部服務嵌入設定（services）"
         type: object
         fields:
           - name: instagram
+            label: "Instagram 嵌入設定（instagram）"
             type: object
             fields:
               - name: disableInlineCSS
+                label: "停用內嵌 CSS（disableInlineCSS）"
                 type: boolean
           - name: x
+            label: "X 嵌入設定（x）"
             type: object
             fields:
               - name: disableInlineCSS
+                label: "停用內嵌 CSS（disableInlineCSS）"
                 type: boolean
 
   - name: posts
