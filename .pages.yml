@@ -324,24 +324,6 @@ content:
               - name: noClasses
                 label: "不使用 CSS 類別上色（noClasses）"
                 type: boolean
-      - name: services
-        label: "外部服務嵌入設定（services）"
-        type: object
-        fields:
-          - name: instagram
-            label: "Instagram 嵌入設定（instagram）"
-            type: object
-            fields:
-              - name: disableInlineCSS
-                label: "停用內嵌 CSS（disableInlineCSS）"
-                type: boolean
-          - name: x
-            label: "X 嵌入設定（x）"
-            type: object
-            fields:
-              - name: disableInlineCSS
-                label: "停用內嵌 CSS（disableInlineCSS）"
-                type: boolean
 
   - name: posts
     label: 文章
@@ -388,18 +370,11 @@ content:
     path: content/about.md
     fields:
       - name: title
+        label: "標題"
         type: string
-      - name: date
-        type: date
-      - name: description
-        type: text
-      - name: draft
-        type: boolean
-      - name: hiddenInRss
-        type: boolean
-      - name: ShowBreadcrumbs
-        type: boolean
+        required: true
       - name: body
+        label: "內容"
         type: rich-text
         options:
           preserve: [hugo-shortcodes]
@@ -410,18 +385,30 @@ content:
     path: content/blogroll.md
     fields:
       - name: title
+        label: "標題"
         type: string
-      - name: date
-        type: date
-      - name: description
-        type: text
-      - name: draft
-        type: boolean
-      - name: hiddenInRss
-        type: boolean
-      - name: ShowBreadcrumbs
-        type: boolean
+        required: true
       - name: body
+        label: "內容"
+        type: rich-text
+        options:
+          preserve: [hugo-shortcodes]
+
+  - name: now
+    label: 近況
+    type: file
+    path: content/now.md
+    fields:
+      - name: title
+        label: "標題"
+        type: string
+        required: true
+      - name: date
+        label: "日期"
+        type: date
+        required: true
+      - name: body
+        label: "內容"
         type: rich-text
         options:
           preserve: [hugo-shortcodes]
